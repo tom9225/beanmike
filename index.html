@@ -21,7 +21,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans TC', sans-serif; }
         body { background-color: #f7fafc; color: var(--text-dark); overflow-x: hidden; scroll-behavior: smooth; }
 
-        /* ================= 全域動畫 (Global Animations) ================= */
+        /* ================= 全域動畫 ================= */
         .animate-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .animate-up.in-view { opacity: 1; transform: translateY(0); }
 
@@ -69,7 +69,7 @@
         .hamburger.toggle .line2 { opacity: 0; }
         .hamburger.toggle .line3 { transform: rotate(45deg) translate(-6px, -7px); }
 
-        /* ================= 頁面切換邏輯 ================= */
+        /* ================= 頁面切換 ================= */
         .page { display: none; padding-top: 70px; min-height: 100vh; animation: fadeIn 0.4s ease; }
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
@@ -78,9 +78,9 @@
         .section-title { text-align: center; color: var(--primary-color); font-size: 36px; font-weight: 900; margin-bottom: 15px; }
         .section-subtitle { text-align: center; color: var(--text-light); font-size: 18px; margin-bottom: 50px; }
 
-        /* ================= 輪播圖 (無縫向左循環) ================= */
+        /* ================= 輪播圖 ================= */
         .hero-carousel { height: 80vh; position: relative; overflow: hidden; background: #000; }
-        .carousel-inner { display: flex; height: 100%; width: 100%; } /* 父容器寬度就是視窗寬 */
+        .carousel-inner { display: flex; height: 100%; width: 100%; }
         .slide { flex: 0 0 100%; height: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
         .slide-content { background: rgba(0,0,0,0.4); padding: 40px 60px; border-radius: 20px; backdrop-filter: blur(4px); animation: textPop 1s ease; }
         @keyframes textPop { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -105,8 +105,9 @@
         .advantages-list li:hover { transform: scale(1.05); color: var(--primary-color); }
         .advantages-list li::before { content: '✓'; color: var(--primary-color); font-weight: 900; font-size: 20px; }
 
-        .table-responsive { overflow-x: auto; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-        .compare-table { width: 100%; min-width: 700px; border-collapse: collapse; background: var(--white); text-align: center; }
+        /* ================= 表格 (桌機版樣式) ================= */
+        .table-responsive { border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; }
+        .compare-table { width: 100%; border-collapse: collapse; background: var(--white); text-align: center; }
         .compare-table th, .compare-table td { padding: 20px; border: 1px solid var(--border-color); transition: background 0.3s; }
         .compare-table th { background-color: var(--primary-light); color: var(--white); font-size: 18px; font-weight: 700; }
         .compare-table th.highlight-header { background-color: var(--primary-color); }
@@ -114,14 +115,13 @@
         .compare-table td:first-child { font-weight: 700; background-color: #f8fafc; }
         .compare-table td.highlight-col { color: var(--primary-color); font-weight: 900; background-color: var(--secondary-color); }
 
-        /* ================= 團隊簡介 ================= */
+        /* ================= 團隊與方案 ================= */
         .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
         .team-card { background: var(--white); padding: 40px 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-top: 5px solid var(--primary-light); transition: var(--transition); }
         .team-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
         .team-avatar { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; background-color: var(--secondary-color); display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--primary-color); overflow: hidden; }
         .team-card h3 { margin-bottom: 10px; color: var(--primary-color); font-size: 22px;}
 
-        /* ================= 方案選擇 ================= */
         .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
         .plan-card { background: var(--white); border-radius: 15px; padding: 50px 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative; transition: var(--transition); }
         .plan-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(43, 108, 176, 0.15); }
@@ -132,39 +132,18 @@
         .plan-card li:hover { color: var(--primary-color); transform: translateX(5px); }
         .plan-card li .num { background: var(--secondary-color); color: var(--primary-color); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; flex-shrink: 0; margin-top: 2px;}
 
-        /* ================= 加盟流程 (靠左/手機置中 + 自動選取) ================= */
+        /* ================= 流程時間線 ================= */
         .timeline-section { max-width: 800px; margin: 0 auto; position: relative; padding: 20px 0; }
-        
-        /* 桌機版的靠左直線 */
-        .timeline-section::before { 
-            content: ''; position: absolute; top: 0; bottom: 0; left: 30px; 
-            width: 4px; background: var(--border-color); border-radius: 2px;
-        }
-
+        .timeline-section::before { content: ''; position: absolute; top: 0; bottom: 0; left: 30px; width: 4px; background: var(--border-color); border-radius: 2px; }
         .timeline-item { position: relative; width: 100%; padding: 20px 0 20px 80px; text-align: left; }
-        
-        /* 帶數字的圈圈 */
-        .step-num-circle { 
-            position: absolute; left: 12px; top: 40px; width: 40px; height: 40px; 
-            background: var(--white); border: 4px solid var(--border-color); border-radius: 50%; 
-            color: var(--text-light); font-weight: 900; display: flex; align-items: center; 
-            justify-content: center; z-index: 2; font-size: 16px; transition: var(--transition);
-        }
-
-        .timeline-card { 
-            background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
-            transition: var(--transition); border: 2px solid var(--border-color);
-        }
+        .step-num-circle { position: absolute; left: 12px; top: 40px; width: 40px; height: 40px; background: var(--white); border: 4px solid var(--border-color); border-radius: 50%; color: var(--text-light); font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 2; font-size: 16px; transition: var(--transition); }
+        .timeline-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: var(--transition); border: 2px solid var(--border-color); }
         .timeline-card h4 { color: var(--text-dark); font-size: 22px; font-weight: 900; transition: color 0.3s; }
         .timeline-card .details { max-height: 0; overflow: hidden; opacity: 0; transition: var(--transition); color: var(--text-light); line-height: 1.6; }
-        
-        /* 被選取狀態 (自動觸發) */
         .timeline-item.active .step-num-circle { border-color: var(--primary-color); background: var(--primary-color); color: var(--white); box-shadow: 0 0 15px rgba(66,153,225,0.5); transform: scale(1.1); }
         .timeline-item.active .timeline-card { border-color: var(--primary-color); background-color: var(--white); box-shadow: 0 10px 30px rgba(43, 108, 176, 0.1); transform: translateX(10px); }
         .timeline-item.active .timeline-card h4 { color: var(--primary-color); }
         .timeline-item.active .timeline-card .details { max-height: 200px; opacity: 1; margin-top: 15px; }
-
-        /* 跳轉按鈕 */
         .timeline-footer { text-align: center; margin-top: 60px; }
 
         /* ================= RWD 手機版調整 ================= */
@@ -179,12 +158,61 @@
             .slide-content { padding: 30px; width: 90%; }
             .carousel-btn { display: none; }
 
-            /* 流程：手機版置中，隱藏實體線 */
+            /* 時間線：手機版置中 */
             .timeline-section::before { display: none; }
             .timeline-item { padding: 20px 0; text-align: center; }
             .step-num-circle { position: relative; left: auto; top: auto; margin: 0 auto 15px; }
             .timeline-card .details { text-align: center; }
-            .timeline-item.active .timeline-card { transform: translateY(-5px); /* 手機版不上浮往右，改往上 */ }
+            .timeline-item.active .timeline-card { transform: translateY(-5px); }
+
+            /* ================= 核心重點：手機版 表格轉卡片 (Table to Cards) ================= */
+            .table-responsive { box-shadow: none; border-radius: 0; background: transparent; }
+            .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+            .compare-table thead { display: none; } /* 隱藏原本的表頭 */
+            
+            .compare-table tr { 
+                margin-bottom: 25px; 
+                background: var(--white); 
+                border-radius: 12px; 
+                box-shadow: 0 5px 15px rgba(0,0,0,0.06); 
+                overflow: hidden; 
+                border: 1px solid var(--border-color);
+            }
+            
+            .compare-table td { 
+                text-align: right; 
+                padding: 15px 20px; 
+                position: relative; 
+                border-bottom: 1px solid #edf2f7; 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center;
+                border-top: none;
+                border-left: none;
+                border-right: none;
+            }
+            .compare-table td:last-child { border-bottom: none; }
+            
+            /* 利用 CSS data-label 生成左側對照文字 */
+            .compare-table td::before { 
+                content: attr(data-label); 
+                font-weight: 700; 
+                color: var(--text-light); 
+                text-align: left;
+            }
+
+            /* 第一格變成卡片的大標題 */
+            .compare-table td:first-child { 
+                background-color: var(--primary-light); 
+                color: var(--white); 
+                font-size: 18px; 
+                justify-content: center; /* 標題置中 */
+            }
+            .compare-table td:first-child::before { display: none; }
+
+            /* 特別突顯濃豆乳那一行 */
+            .compare-table td.highlight-col { background-color: var(--secondary-color); color: var(--primary-color); }
+            .compare-table td.highlight-col::before { color: var(--primary-color); }
         }
     </style>
 </head>
@@ -217,7 +245,6 @@
     <main id="main-content">
         
         <section id="page-home" class="page active">
-            
             <div class="hero-carousel">
                 <div class="carousel-inner" id="carousel-inner">
                     <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1920&q=80')">
@@ -245,18 +272,9 @@
                 <p class="section-subtitle animate-up">濃豆乳創業平台的願景與核心優勢</p>
                 
                 <div class="brand-cards">
-                    <div class="brand-card animate-up">
-                        <h3>品牌故事</h3>
-                        <p>從對豆乳的熱愛出發，我們研發出濃郁順滑的濃豆乳，致力於推廣豆乳飲品文化。</p>
-                    </div>
-                    <div class="brand-card animate-up" style="transition-delay: 0.1s;">
-                        <h3>核心產品</h3>
-                        <p>採用加拿大非基改豆、日本研磨技術，打造高蛋白、無豆腥味的優質濃豆乳。</p>
-                    </div>
-                    <div class="brand-card animate-up" style="transition-delay: 0.2s;">
-                        <h3>未來規劃</h3>
-                        <p>將豆乳結合多種食品，進軍亞洲、歐美市場，成為全球豆乳飲品領導品牌。</p>
-                    </div>
+                    <div class="brand-card animate-up"><h3>品牌故事</h3><p>從對豆乳的熱愛出發，我們研發出濃郁順滑的濃豆乳，致力於推廣豆乳飲品文化。</p></div>
+                    <div class="brand-card animate-up" style="transition-delay: 0.1s;"><h3>核心產品</h3><p>採用加拿大非基改豆、日本研磨技術，打造高蛋白、無豆腥味的優質濃豆乳。</p></div>
+                    <div class="brand-card animate-up" style="transition-delay: 0.2s;"><h3>未來規劃</h3><p>將豆乳結合多種食品，進軍亞洲、歐美市場，成為全球豆乳飲品領導品牌。</p></div>
                 </div>
 
                 <div class="advantages-box animate-up">
@@ -283,13 +301,48 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>口感質地</td><td class="highlight-col">濃郁順滑</td><td>較稀薄</td><td>順滑</td></tr>
-                            <tr><td>蛋白質含量</td><td class="highlight-col">高 (8g/100ml)</td><td>中等 (3g/100ml)</td><td>中等 (3.2g/100ml)</td></tr>
-                            <tr><td>豆腥味</td><td class="highlight-col">無</td><td>明顯</td><td>無</td></tr>
-                            <tr><td>製作工藝</td><td class="highlight-col">日本研磨技術</td><td>傳統製作</td><td>標準乳製</td></tr>
-                            <tr><td>原料來源</td><td class="highlight-col">加拿大非基改豆</td><td>一般豆類</td><td>動物性蛋白</td></tr>
-                            <tr><td>乳糖含量</td><td class="highlight-col">無</td><td>無</td><td>含乳糖</td></tr>
-                            <tr><td>適合族群</td><td class="highlight-col">全民</td><td>全民</td><td>無乳糖不耐症</td></tr>
+                            <tr>
+                                <td>口感質地</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">濃郁順滑</td>
+                                <td data-label="傳統豆漿">較稀薄</td>
+                                <td data-label="鮮奶">順滑</td>
+                            </tr>
+                            <tr>
+                                <td>蛋白質含量</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">高 (8g/100ml)</td>
+                                <td data-label="傳統豆漿">中等 (3g/100ml)</td>
+                                <td data-label="鮮奶">中等 (3.2g/100ml)</td>
+                            </tr>
+                            <tr>
+                                <td>豆腥味</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">無</td>
+                                <td data-label="傳統豆漿">明顯</td>
+                                <td data-label="鮮奶">無</td>
+                            </tr>
+                            <tr>
+                                <td>製作工藝</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">日本研磨技術</td>
+                                <td data-label="傳統豆漿">傳統製作</td>
+                                <td data-label="鮮奶">標準乳製</td>
+                            </tr>
+                            <tr>
+                                <td>原料來源</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">加拿大非基改豆</td>
+                                <td data-label="傳統豆漿">一般豆類</td>
+                                <td data-label="鮮奶">動物性蛋白</td>
+                            </tr>
+                            <tr>
+                                <td>乳糖含量</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">無</td>
+                                <td data-label="傳統豆漿">無</td>
+                                <td data-label="鮮奶">含乳糖</td>
+                            </tr>
+                            <tr>
+                                <td>適合族群</td>
+                                <td class="highlight-col" data-label="濃豆乳 ★">全民</td>
+                                <td data-label="傳統豆漿">全民</td>
+                                <td data-label="鮮奶">無乳糖不耐症</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -372,7 +425,7 @@
     </main>
 
     <script>
-        // ================= 1. Drawer 側邊選單 =================
+        // Drawer 側邊選單
         const hamburger = document.getElementById('hamburger');
         const drawer = document.getElementById('mobile-drawer');
         const overlay = document.getElementById('drawer-overlay');
@@ -382,12 +435,11 @@
             overlay.classList.toggle('open');
         }
 
-        // ================= 2. SPA 分頁切換 =================
+        // SPA 分頁切換
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('page-' + pageId).classList.add('active');
             
-            // 按鈕狀態切換
             document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
             if(document.getElementById('nav-btn-' + pageId)) document.getElementById('nav-btn-' + pageId).classList.add('active');
 
@@ -395,10 +447,8 @@
             if(document.getElementById('drawer-btn-' + pageId)) document.getElementById('drawer-btn-' + pageId).classList.add('active');
             
             if (drawer.classList.contains('open')) toggleDrawer();
-
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // 重啟動畫偵測
             setTimeout(() => {
                 document.querySelectorAll('.animate-up').forEach(el => {
                     el.classList.remove('in-view');
@@ -407,17 +457,14 @@
             }, 100);
         }
 
-        // ================= 3. 真・無限向左輪播 (DOM 操作) =================
+        // 輪播動畫
         const carouselInner = document.getElementById('carousel-inner');
         let isAnimating = false;
-
         function moveSlideNext() {
             if (isAnimating) return;
             isAnimating = true;
             carouselInner.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
-            carouselInner.style.transform = 'translateX(-100%)'; // 移動一張圖的寬度
-            
-            // 動畫結束後，將第一張圖移到最後，並重置位置
+            carouselInner.style.transform = 'translateX(-100%)';
             setTimeout(() => {
                 carouselInner.style.transition = 'none';
                 carouselInner.appendChild(carouselInner.firstElementChild);
@@ -425,54 +472,40 @@
                 isAnimating = false;
             }, 600);
         }
-
         function moveSlidePrev() {
             if (isAnimating) return;
             isAnimating = true;
-            // 先將最後一張圖移到最前面，並設定位移在 -100%
             carouselInner.style.transition = 'none';
             carouselInner.insertBefore(carouselInner.lastElementChild, carouselInner.firstElementChild);
             carouselInner.style.transform = 'translateX(-100%)';
-            
-            // 強制瀏覽器重繪 (Reflow)
             void carouselInner.offsetWidth;
-            
-            // 開啟過渡動畫，滑動回 0
             carouselInner.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
             carouselInner.style.transform = 'translateX(0)';
-            
             setTimeout(() => { isAnimating = false; }, 600);
         }
-        
-        // 每 5 秒自動向左捲動 (不會倒退)
         setInterval(moveSlideNext, 5000);
 
-        // ================= 4. 全域進場動畫偵測 =================
+        // 進場動畫
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('in-view');
-                    observer.unobserve(entry.target); // 播過一次就停止觀察
+                    observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
         document.querySelectorAll('.animate-up').forEach(el => observer.observe(el));
 
-        // ================= 5. 時間線滾動自動選取 (Scrollspy) =================
+        // 時間線選取
         const timelineItems = document.querySelectorAll('.timeline-item');
-        // rootMargin 設定為畫面中間觸發 (-40% 頂部, -40% 底部)
         const timelineObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // 清除所有的 active
                     timelineItems.forEach(item => item.classList.remove('active'));
-                    // 點亮當前滑到的區塊
                     entry.target.classList.add('active');
                 }
             });
         }, { threshold: 0.5, rootMargin: "-30% 0px -30% 0px" });
-
         timelineItems.forEach(item => timelineObserver.observe(item));
 
     </script>
